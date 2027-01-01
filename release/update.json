@@ -1,0 +1,12 @@
+{
+ "version": "1.1.0",
+ "boot": 1,
+ "pack": "wreck-room-1.1.0.pack",
+ "size": 3198058,
+ "sha256": "c53d5aa9ea6d7a3fe19916932f2b109172a6a8550feae8775371f5465391b30d",
+ "notes": [
+  "The game updates itself. New versions come down while you play and start the next time you open it.",
+  "You can put your names in when you pass one screen around.",
+  "The biggest booms got turned down so they quit drowning out everything else."
+ ]
+}

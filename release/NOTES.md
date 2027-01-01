@@ -1,0 +1,3 @@
+- The game updates itself. New versions come down while you play and start the next time you open it.
+- You can put your names in when you pass one screen around.
+- The biggest booms got turned down so they quit drowning out everything else.

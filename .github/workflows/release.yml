@@ -1,0 +1,55 @@
+# Builds both downloads from the finished update in release/, tries them on real Linux and Windows machines,
+# and puts them out only if everything works.
+name: Release
+on:
+  push: { branches: [main], paths: ['release/**', '.github/workflows/release.yml'] }
+  workflow_dispatch: {}
+permissions: { contents: read }
+concurrency: release
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --ignore-scripts && node build.mjs
+        working-directory: release
+      - uses: actions/upload-artifact@v4
+        with: { name: downloads, path: release/out/*.zip, compression-level: 0, retention-days: 5 }
+  try:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix: { os: [ubuntu-latest, windows-latest], what: [play, update] }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: downloads, path: got }
+      - name: Unzip it like a player would
+        run: mkdir game && cd game && if [ "$RUNNER_OS" = Windows ]; then 7z x -bso0 ../got/WreckRoom-Windows.zip; else unzip -q ../got/WreckRoom-SteamDeck-Linux.zip; fi; ls WreckRoom
+      - name: Try it
+        run: if [ "$RUNNER_OS" = Windows ]; then node release/try.mjs "$PWD/game/WreckRoom" ${{ matrix.what }} pictures-out; else xvfb-run -a -s "-screen 0 1280x800x24" node release/try.mjs "$PWD/game/WreckRoom" ${{ matrix.what }} pictures-out; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'pictures-${{ matrix.os }}-${{ matrix.what }}', path: pictures-out, retention-days: 5 }
+  out:
+    needs: try
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: downloads, path: got }
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          V=$(node -p 'JSON.parse(require("fs").readFileSync("release/update.json")).version')
+          if gh release view "v$V" >/dev/null 2>&1; then echo "v$V is already out"; exit 0; fi
+          { cat release/NOTES.md; printf '\n**Windows:** WreckRoom-Windows.zip\n**Steam Deck and Linux:** WreckRoom-SteamDeck-Linux.zip\n\nAlready have the game? It updates itself. The other two files are for that.\n'; } > notes.md
+          gh release create "v$V" --target "$GITHUB_SHA" --title "Wreck Room $V" --notes-file notes.md got/WreckRoom-Windows.zip got/WreckRoom-SteamDeck-Linux.zip release/update.json "release/wreck-room-$V.pack"
