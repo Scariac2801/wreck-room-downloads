@@ -1,3 +1,5 @@
-- The game updates itself. New versions come down while you play and start the next time you open it.
-- You can put your names in when you pass one screen around.
-- The biggest booms got turned down so they quit drowning out everything else.
+- No more points. You play until somebody dies, and the last one standing gets out.
+- Skipping your turn takes a skip now. You each start with 3.
+- Press red again and live through it, and you take one of their skips.
+- Cards you hang on to change every turn. The bad ones get 1 worse and the good ones get 1 better.
+- The storm keeps getting worse until the game is over, and you pick how fast.

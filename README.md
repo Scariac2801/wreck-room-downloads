@@ -18,17 +18,18 @@ You only have to do this once. After that the game updates itself.
 You and your neighbor are each riding out the storm of the century in your own basement, with a wall of glass in between. Each basement has a display, a big red button and a yellow one.
 
 - **Red calls a card.** It could be a tornado, a plague of frogs or something from space, and it happens to you, in your basement, right now if you want it to.
-- **Yellow ends your turn.** Skip the whole turn and you get a breather.
-- **Surviving pays.** The worse the disaster, the more points you get for living through it. First to 60 gets out the upstairs door. You can also just outlive the other person.
+- **Yellow ends your turn.** Press it before anything else and you skip the whole thing, but you only get three of those.
+- **Press red again if you dare.** Every extra card hits harder. Live through it and you take one of your neighbor's skips.
+- **Last one standing gets out.** You've each got 10 health, and the storm keeps getting worse until somebody doesn't make it.
 
 You'll see everything that happens on the other side of the glass. You'll never see their cards.
 
 | | |
 | --- | --- |
 | ![A card on the display next to the red and yellow buttons](pictures/your-display.jpg) | ![A tornado throwing boxes and bowling pins around the basement](pictures/tornado.jpg) |
-| ![Looking through cracked glass at the neighbor's basement](pictures/through-the-glass.jpg) | ![A big green blob with eyes sliding across the carpet](pictures/the-goo.jpg) |
+| ![Looking through the glass at the neighbor's basement](pictures/through-the-glass.jpg) | ![A big green blob with eyes sliding across the carpet](pictures/the-goo.jpg) |
 
-There are 52 cards. Some are natural, some really aren't, and a few are actually good for you. You can save one for later, and the longer you sit on it, the more it's worth and the more it hurts.
+There are 52 cards. Some are natural, some really aren't, and a few are actually good for you. You can save one for later. Sit on a bad one and it gets worse. Sit on a good one and it gets better.
 
 ## Ways to play
 
