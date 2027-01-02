@@ -1,5 +1,5 @@
-- No more points. You play until somebody dies, and the last one standing gets out.
-- Skipping your turn takes a skip now. You each start with 3.
-- Press red again and live through it, and you take one of their skips.
-- Cards you hang on to change every turn. The bad ones get 1 worse and the good ones get 1 better.
-- The storm keeps getting worse until the game is over, and you pick how fast.
+- 16 new cards, so now there are 68. One of them is a moose.
+- Some cards hand you a skip now, and some take one.
+- New tricks: one hurts more the more skips you've been saving, one cuts your health in half, and one plays everything you're holding.
+- The number on a card counts everything that's making it worse, and a card that kills the power lets you read it first.
+- Whatever shows up next door turns to face the glass, so you get a good look at it.

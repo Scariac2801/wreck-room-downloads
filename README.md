@@ -28,8 +28,9 @@ You'll see everything that happens on the other side of the glass. You'll never 
 | --- | --- |
 | ![A card on the display next to the red and yellow buttons](pictures/your-display.jpg) | ![A tornado throwing boxes and bowling pins around the basement](pictures/tornado.jpg) |
 | ![Looking through the glass at the neighbor's basement](pictures/through-the-glass.jpg) | ![A big green blob with eyes sliding across the carpet](pictures/the-goo.jpg) |
+| ![A moose standing in the basement with its antlers up by the window](pictures/the-moose.jpg) | ![A rubber duck the size of a couch sitting on the carpet](pictures/the-duck.jpg) |
 
-There are 52 cards. Some are natural, some really aren't, and a few are actually good for you. You can save one for later. Sit on a bad one and it gets worse. Sit on a good one and it gets better.
+There are 68 cards. Some are natural, some really aren't, and a few are actually good for you. You can save one for later. Sit on a bad one and it gets worse. Sit on a good one and it gets better.
 
 ## Ways to play
 
